@@ -27,7 +27,7 @@ const results=[];
       await page.addInitScript(data=>{if(!localStorage.getItem('calendar-seeded')){localStorage.setItem('zero-one-roster-v1',JSON.stringify(data));localStorage.setItem('calendar-seeded','yes');localStorage.setItem('synthetic-msal-marker','account-cache-preserved');sessionStorage.setItem('synthetic-msal-session','redirect-state-preserved')}},fixture);
       const check=(id,description)=>{results.push({engine:engineName,config:config.name,id,description});console.log('PASS',engineName,config.name,id,description)};
       await page.goto(url);await page.waitForFunction(()=>document.querySelector('#addTeamCommentBtn')?.onclick&&document.querySelector('#recordDate')?.onchange);
-      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.zeroone-splash')).visibility==='hidden');assert.equal(await page.locator('#appVersion').textContent(),'v0.1.37');await page.fill('#attendanceDate','2024-02-29');await page.locator('#attendanceDate').dispatchEvent('change');
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.zeroone-splash')).visibility==='hidden');assert.equal(await page.locator('#appVersion').textContent(),'v0.1.39');await page.fill('#attendanceDate','2024-02-29');await page.locator('#attendanceDate').dispatchEvent('change'); // 今回のカレンダー検証の版を照合する。
       await page.evaluate(()=>{globalThis.calendarCloudWrites=0;RosterOneDrive.write=async()=>{calendarCloudWrites++}});
       const original=await page.evaluate(()=>({local:localStorage.getItem('zero-one-roster-v1'),date:activeDate(),team:activeTeam}));
       await page.click('[data-view="records"]');assert.equal(await page.inputValue('#recordDate'),'2024-02-29');assert.equal(await page.locator('#commentHistoryList .practiceRecord').count(),2);assert.equal(await page.locator('#practiceHistoryList .practiceRecord').count(),1);assert.match(await page.locator('#recordResultsLabel').innerText(),/記録 8件/);check('T01','selected roster day initializes records and hides other dates/deletions');
@@ -52,5 +52,5 @@ const results=[];
       assert.deepEqual(errors,[]);await context.close();
     }finally{await browser.close()}
   }
-  fs.writeFileSync(path.join(root,'reports','records-calendar','results.json'),JSON.stringify({version:'v0.1.37',url:site||'local',cases:results.length,results},null,2));assert.equal(results.length,72);
+  fs.writeFileSync(path.join(root,'reports','records-calendar','results.json'),JSON.stringify({version:'v0.1.39',url:site||'local',cases:results.length,results},null,2));assert.equal(results.length,72); // 今回のカレンダー検証の版を照合する。
 })().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.close());
