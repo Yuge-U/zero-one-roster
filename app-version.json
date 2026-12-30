@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "app": "ROSTER",
-  "buildId": "1e1556618acd86723fe4befb7c3e19d4b3f3d535fa865e15cd964f2595202e18",
+  "buildId": "5507adcbe0c93c4919d9d49cc87697be44c8ebde1a6fcdea71b1a784210b0c98",
   "files": [
     {
       "path": "app.js",
@@ -29,7 +29,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "e159c0abcfe929bdfccdf598731ac5f4bbc6d5f8b3c7d0e83e2b0c9d26711fb9"
+      "sha256": "a8ef4fb0eaa08b42aaf8f03072c749328994f3807d900ec30ded5d3b85efd8fc"
     },
     {
       "path": "jba.js",
@@ -89,7 +89,7 @@
     },
     {
       "path": "zero-one-connection.js",
-      "sha256": "75fd15f47ddd54abbceb21ae95ccff7dc139c8245d761d3d1f7be83f8594957c"
+      "sha256": "dd1f76091880fb794a068b074882c2f908a925e120fbe2e064afa31d4cc64c09"
     },
     {
       "path": "zero-one-update.css",
