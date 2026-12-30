@@ -39,3 +39,13 @@
 .top .hero{align-items:center}.top #zeroOneConnection{margin-left:auto}.top .brand{min-width:0}#appVersion{position:absolute!important;top:2px!important;right:8px!important;padding:1px 4px!important;font-size:9px!important;border:0!important;background:transparent!important}@media(max-width:700px){.top .hero{gap:12px}.top .brand b{font-size:18px}}
 
 .teamContext[hidden]{display:none}
+
+/* Duoの外側、展開時、左右反転に合わせて制御部の余白を再計算します。 */
+:root { --zo-l:env(safe-area-inset-left,0px); --zo-r:env(safe-area-inset-right,0px); --zo-span:calc(100vw - var(--zo-l) - var(--zo-r)); } /* OSの左右実測値を別々に使用します。 */
+html { scroll-padding-left:var(--zo-l); scroll-padding-right:var(--zo-r); } /* フォーカス時の移動先も保護します。 */
+body .zou-notice { left:calc(12px + var(--zo-l)); right:calc(12px + var(--zo-r)); } /* 更新ボタンを安全領域に収めます。 */
+body dialog:modal:not(#recordingDialog) { left:var(--zo-l); right:var(--zo-r); max-width:calc(var(--zo-span) - 16px); box-sizing:border-box; } /* ダイアログの端の操作を保護します。 */
+html { padding-left:var(--zo-l); padding-right:var(--zo-r); box-sizing:border-box; } /* 既に安全幅に調整されたSafariでは余白を増やしません。 */
+body #appVersion { right:calc(8px + var(--zo-r))!important; pointer-events:none; } /* バージョン表示でタップを奪わないようにします。 */
+body .loadingStatus { max-width:calc(var(--zo-span) - 24px); } /* 読み込み中の案内を横幅に収めます。 */
+

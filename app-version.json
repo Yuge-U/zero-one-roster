@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "app": "ROSTER",
-  "buildId": "54beb6df5868c87baaf297482ce6f84f32d88534ae081012eabf461596823368",
+  "buildId": "a7ac299848fd7fa646fb79fc6fceb3cfc2ddb9aa0b1728eec4a6305720f3449f",
   "files": [
     {
       "path": "app.js",
@@ -29,7 +29,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "d3d14cee3e3aa621250d97e5f638fe32afccb4a6ff3b2c42b054fc973d02e874"
+      "sha256": "98de02294c32e828afbd12880736255e3db752d04c5691b92f089f4e8ae8a11b"
     },
     {
       "path": "jba.js",
@@ -69,7 +69,7 @@
     },
     {
       "path": "styles.css",
-      "sha256": "9bb01ca7e37543d4900eb03cc559a675f81062267ab9dc3dec4bd5bdd51a7276"
+      "sha256": "9074486b8781e192c063d6651510cb3ed9acb71586160dc9b147e0237a25070a"
     },
     {
       "path": "teams.js",
